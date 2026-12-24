@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Sri Anandha Jewelers{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body><header class="top"><a class="brand" href="{{ url_for('home') }}">Sri Anandha Jewelers</a><nav>
+<a href="{{ url_for('products') }}">Collection</a>
+{% if logged_user %}<a href="{{ url_for('wishlist') }}">Wishlist</a><a href="{{ url_for('cart') }}">Cart</a><a href="{{ url_for('quiz') }}">Jewelry Quiz</a><a href="{{ url_for('dashboard') }}">Dashboard</a>{% if logged_user.role == 'admin' %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}<a href="{{ url_for('logout') }}">Logout</a>
+{% else %}<a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+</nav></header><main>
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>© 2026 Sri Anandha Jewelers · Tradition • Elegance • Heritage</footer></body></html>

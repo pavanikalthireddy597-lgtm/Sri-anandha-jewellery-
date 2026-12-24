@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero"><p class="eyebrow">A celebration of South Indian heritage</p><h1>Jewels for your forever moments</h1><p>Explore traditional bridal designs inspired by timeless craftsmanship.</p><a class="btn" href="{{ url_for('products') }}">Explore collection</a></section>
+<h2 class="center">Featured collection</h2><div class="grid">{% for p in products %}<article class="card"><img src="{{ p.image_url }}" alt="{{ p.name }}"><h3>{{ p.name }}</h3><p>₹{{ p.price }}</p><a href="{{ url_for('product_detail', product_id=p.product_id) }}">View details</a></article>{% else %}<p>Products will appear here after you seed the database.</p>{% endfor %}</div>{% endblock %}
